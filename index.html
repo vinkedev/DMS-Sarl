@@ -271,6 +271,77 @@
             transform: scale(1.25);
         }
 
+        /* ===== SECTION VIDÉO PRÉSENTATION ===== */
+        .video-presentation {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            position: relative;
+        }
+        .video-presentation__wrapper {
+            position: relative;
+            max-width: 950px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(11, 26, 46, 0.18);
+            background: #0B1A2E;
+            aspect-ratio: 16 / 9;
+            transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+        }
+        .video-presentation__wrapper:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 35px 80px rgba(11, 26, 46, 0.25);
+        }
+        .video-presentation__player {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            border-radius: 20px;
+            background: #000;
+        }
+
+        /* Bouton "Activer le son" — petit, en bas à droite */
+        .video-unmute-overlay {
+            position: absolute;
+            inset: auto 14px 14px auto;
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(11, 26, 46, 0.85);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 20;
+            transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease),
+                        background 0.25s ease, transform 0.25s ease;
+            letter-spacing: 0.02em;
+        }
+        .video-unmute-overlay:hover {
+            background: var(--orange);
+            border-color: var(--orange);
+            transform: translateY(-2px);
+        }
+        .video-unmute-overlay__icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            background: none;
+            animation: none;
+        }
+        .video-unmute-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
         /* ===== SECTIONS ===== */
         .section { padding: 80px 0; }
         .section--gris { background: var(--gris-clair); }
@@ -336,7 +407,7 @@
         .pourquoi__item h4 { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
         .pourquoi__item p { opacity: 0.85; }
 
-        /* ===== SERVICES : CARTES AVEC SLIDER ===== */
+        /* ===== SERVICES ===== */
         .services-section { padding: 80px 0; }
         .services-row {
             display: grid; grid-template-columns: repeat(3, 1fr);
@@ -355,7 +426,6 @@
             margin-bottom: 24px; line-height: 1.6;
         }
 
-        /* ===== BADGE NOUVEL ARRIVAGE ===== */
         .new-badge {
             display: inline-flex; align-items: center; gap: 6px;
             background: linear-gradient(135deg, #25D366, #128C7E);
@@ -514,7 +584,6 @@
         }
         .footer__socials a:hover { background: var(--bleu); transform: translateY(-3px) scale(1.08); }
 
-        /* ===== CRÉDIT MAHMARGROUP ===== */
         .footer__credit {
             font-size: 0.8rem;
             opacity: 0.75;
@@ -624,6 +693,11 @@
             .section__titre h2 { font-size: 1.6rem !important; }
             .section__titre p { font-size: 0.95rem; }
             .container { padding: 0 16px; }
+
+            /* VIDÉO mobile */
+            .video-presentation { padding: 40px 0; }
+            .video-presentation__wrapper { border-radius: 14px; }
+            .video-presentation__player { border-radius: 14px; }
 
             .apropos { grid-template-columns: 1fr; gap: 30px; }
             .apropos__image img {
@@ -744,6 +818,7 @@
             </a>
             <nav class="nav" id="nav">
                 <a href="index.html" class="active">Accueil</a>
+                <a href="index.html#video-presentation">Vidéo</a>
                 <a href="index.html#apropos">À propos</a>
                 <a href="construction.html">Construction</a>
                 <a href="automobile.html">Automobile</a>
@@ -769,6 +844,38 @@
             <button class="active" data-index="0" aria-label="Slide 1"></button>
             <button data-index="1" aria-label="Slide 2"></button>
             <button data-index="2" aria-label="Slide 3"></button>
+        </div>
+    </section>
+
+    <!-- ===== SECTION VIDÉO PRÉSENTATION ===== -->
+    <section class="video-presentation" id="video-presentation">
+        <div class="container">
+            <div class="section__titre reveal">
+                <h2>Découvrez <span>DMS-C</span> en vidéo</h2>
+                <p>2 minutes pour comprendre notre vision et nos savoir‑faire.</p>
+            </div>
+            <div class="video-presentation__wrapper reveal" id="videoWrapper">
+                <video
+                    class="video-presentation__player"
+                    id="presentationVideo"
+                    poster="DMS/acceuil_construction.jpg"
+                    preload="metadata"
+                    playsinline
+                    muted
+                    controls
+                    controlsList="nodownload"
+                >
+                    <source
+                        src="https://otdiywrvzappbmjfkkyi.supabase.co/storage/v1/object/public/DMS/presentation_dms.mp4"
+                        type="video/mp4" />
+                    Votre navigateur ne supporte pas la lecture vidéo.
+                </video>
+
+                <button class="video-unmute-overlay hidden" id="unmuteBtn" aria-label="Activer le son">
+                    <span class="video-unmute-overlay__icon"><i class="fas fa-volume-mute"></i></span>
+                    <span>Activer le son</span>
+                </button>
+            </div>
         </div>
     </section>
 
@@ -838,7 +945,6 @@
                 <p>Découvrez notre sélection de véhicules et nos offres clés en construction.</p>
             </div>
 
-            <!-- ===== RANGÉE DMS Automobile (en premier) ===== -->
             <div class="reveal">
                 <span class="new-badge"><i class="fas fa-fire"></i> Nouvel arrivage</span>
                 <h3 class="row-title row-title--automobile" style="margin-top: 14px;">
@@ -850,7 +956,6 @@
             </div>
             <div class="services-row">
 
-                <!-- TOYOTA PRADO LAND CRUISER 2011 -->
                 <div class="service-card reveal">
                     <div class="card-slider" data-slider>
                         <div class="slides-wrapper">
@@ -876,7 +981,6 @@
                     </div>
                 </div>
 
-                <!-- HYUNDAI SANTA FE 2025 -->
                 <div class="service-card reveal">
                     <div class="card-slider" data-slider>
                         <div class="slides-wrapper">
@@ -903,7 +1007,6 @@
                     </div>
                 </div>
 
-                <!-- HYUNDAI KONA 2022 -->
                 <div class="service-card reveal">
                     <div class="card-slider" data-slider>
                         <div class="slides-wrapper">
@@ -932,14 +1035,13 @@
                     </div>
                 </div>
 
-            </div><!-- /services-row -->
+            </div>
             <div style="text-align: center; margin-top: 20px; margin-bottom: 50px;">
                 <a href="automobile.html" class="btn btn--accent" style="width: auto; padding: 14px 50px;">
                     En savoir plus sur DMS Automobile <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
 
-            <!-- ===== RANGÉE DMS Construction ===== -->
             <div class="reveal">
                 <h3 class="row-title row-title--construction" style="margin-top: 60px;">
                     <i class="fas fa-hard-hat"></i> DMS Construction
@@ -950,7 +1052,6 @@
             </div>
             <div class="services-row">
 
-                <!-- MAISON F4 CLÉ EN MAIN -->
                 <div class="service-card reveal">
                     <div class="card-slider" data-slider>
                         <div class="slides-wrapper">
@@ -977,7 +1078,6 @@
                     </div>
                 </div>
 
-                <!-- DUPLEX R+1 AVEC MEZZANINE -->
                 <div class="service-card reveal">
                     <div class="card-slider" data-slider>
                         <div class="slides-wrapper">
@@ -1003,7 +1103,6 @@
                     </div>
                 </div>
 
-                <!-- VILLA R+2 HAUT STANDING -->
                 <div class="service-card reveal">
                     <div class="card-slider" data-slider>
                         <div class="slides-wrapper">
@@ -1030,7 +1129,7 @@
                     </div>
                 </div>
 
-            </div><!-- /services-row -->
+            </div>
             <div style="text-align: center; margin-top: 20px;">
                 <a href="construction.html" class="btn btn--primaire" style="width: auto; padding: 14px 50px;">
                     En savoir plus sur DMS Construction <i class="fas fa-arrow-right"></i>
@@ -1121,6 +1220,7 @@
                     <h4>Navigation</h4>
                     <ul>
                         <li><a href="index.html">Accueil</a></li>
+                        <li><a href="index.html#video-presentation">Vidéo</a></li>
                         <li><a href="index.html#apropos">À propos</a></li>
                         <li><a href="construction.html">DMS Construction</a></li>
                         <li><a href="automobile.html">DMS Automobile</a></li>
@@ -1271,6 +1371,7 @@
                             <p>${data.desc}</p>
                             <div class="hero__actions">
                                 <a href="${data.btn1Link}" class="btn btn--blanc"><i class="fas fa-arrow-right"></i> ${data.btn1}</a>
+                                <a href="#video-presentation" class="btn btn--accent"><i class="fas fa-play"></i> Voir la vidéo</a>
                                 <a href="${data.btn2Link}" class="btn btn--secondaire"><i class="fas fa-phone"></i> ${data.btn2}</a>
                             </div>
                         `;
@@ -1432,6 +1533,68 @@
                 alert('✅ Votre message a été envoyé ! Nous vous recontacterons dans les 24h.');
                 this.reset();
             });
+
+            // --- VIDÉO : LECTURE ADAPTÉE PC / MOBILE ---
+            (function () {
+                const video = document.getElementById('presentationVideo');
+                const btn = document.getElementById('unmuteBtn');
+                if (!video) return;
+
+                // Détection des conditions
+                const saveData = navigator.connection && navigator.connection.saveData;
+                const isDesktop = window.matchMedia('(min-width: 769px)').matches;
+                const autoplayOk = isDesktop && !saveData;
+
+                let visible = false;
+                let userPaused = false;
+
+                // État initial : muet uniquement si on va tenter l'autoplay
+                video.muted = autoplayOk;
+
+                // Le bouton n'apparaît que si la vidéo est muette
+                const updateBtn = () => {
+                    if (!btn) return;
+                    btn.classList.toggle('hidden', !video.muted);
+                };
+                video.addEventListener('volumechange', updateBtn);
+                updateBtn();
+
+                // Mémoriser si l'utilisateur a mis en pause manuellement
+                video.addEventListener('pause', function () {
+                    if (visible) userPaused = true;
+                });
+                video.addEventListener('play', function () {
+                    userPaused = false;
+                });
+
+                // Clic sur le bouton → activer le son + relancer si en pause
+                if (btn) {
+                    btn.addEventListener('click', function () {
+                        video.muted = false;
+                        video.volume = 1;
+                        video.play().catch(function () {});
+                    });
+                }
+
+                // Autoplay au scroll — uniquement PC sans save-data
+                if (autoplayOk && 'IntersectionObserver' in window) {
+                    new IntersectionObserver(function (entries) {
+                        const entry = entries[0];
+                        visible = entry.isIntersecting;
+                        if (visible) {
+                            if (!userPaused) {
+                                video.play().catch(function () {
+                                    // Si le navigateur refuse, on affiche le bouton
+                                    if (btn) btn.classList.remove('hidden');
+                                });
+                            }
+                        } else {
+                            video.pause();
+                        }
+                    }, { threshold: 0.5 }).observe(video);
+                }
+                // Sur mobile / save-data : aucun autoplay, l'utilisateur tape ▶
+            })();
 
             // --- REVEAL ON SCROLL ---
             const reveals = document.querySelectorAll('.reveal');
